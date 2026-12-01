@@ -1,0 +1,26 @@
+.portrait {
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--presence-paper);
+  box-shadow: var(--shadow-avatar);
+  isolation: isolate;
+}
+
+.portrait video,
+.portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* The brand framing: 1.1× and top-aligned, so the figure fills the bottom of the disc. */
+  transform: scale(1.1);
+  transform-origin: 50% 0;
+  opacity: 0;
+  transition: opacity 280ms var(--ease-out);
+}
+
+.portrait .on {
+  opacity: 1;
+}

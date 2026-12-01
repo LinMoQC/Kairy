@@ -14,6 +14,7 @@
 </p>
 
 <p>
+<a href="https://kairy.app"><b>官网</b></a> ·
 <a href="#下载与安装"><b>下载</b></a> ·
 <a href="docs/design-principles.md"><b>设计思路</b></a> ·
 <a href="docs/ui-design.md"><b>界面设计</b></a> ·
@@ -172,6 +173,7 @@ Kairy 的客户端和后台服务目前不公开源码。这里公开的是：
 | [设计思路](docs/design-principles.md) | Kairy 为什么这样设计：伙伴、电脑、记忆、主动性和授权 |
 | [界面设计](docs/ui-design.md) | 布局、颜色、字体、图标、动效，以及 Kairy 的形象和状态动画 |
 | [文案规范](docs/copy.md) | 界面上的话怎么说：语气、标点和统一术语 |
+| [官网](https://kairy.app) | [kairy.app](https://kairy.app) 的源码，在 [`website/`](website) 里，用 Next.js 写成，部署在 Vercel |
 | [`assets/`](assets) | 应用图标、Kairy 的头像和状态动画画面 |
 
 ## 反馈

@@ -1,0 +1,24 @@
+.signature {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+
+/* Left to right, the way a pen moves; the flourish underneath is drawn as the pen passes. */
+.signature[data-state="waiting"] {
+  clip-path: inset(-10% 100% -10% 0);
+}
+
+.signature[data-state="writing"] {
+  animation: write 1.9s 0.15s cubic-bezier(0.45, 0.05, 0.35, 1) both;
+}
+
+@keyframes write {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+
+  to {
+    clip-path: inset(-10% -2% -10% 0);
+  }
+}

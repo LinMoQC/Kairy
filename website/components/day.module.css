@@ -1,0 +1,265 @@
+.section {
+  background: var(--paper);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 72px;
+  margin-top: 72px;
+}
+
+.sticky {
+  position: sticky;
+  top: calc(50vh - 260px);
+  align-self: start;
+}
+
+.panel {
+  position: relative;
+  aspect-ratio: 1 / 1.04;
+  max-height: 540px;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 32px;
+  box-shadow: var(--shadow-lift);
+  isolation: isolate;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-standard);
+}
+
+.sky[data-on] {
+  opacity: 1;
+}
+
+/* The light of each part of the day, shared by the big panel and the phone cards. */
+.sky[data-tone="dawn"],
+.item[data-tone="dawn"] {
+  --sky: radial-gradient(120% 90% at 20% 10%, #ffe7d4, #fbf1e9 60%, #f8eef0);
+}
+
+.sky[data-tone="morning"],
+.item[data-tone="morning"] {
+  --sky: radial-gradient(120% 90% at 80% 0%, #fff3d6, #fdf9f0 60%, #fbf7f1);
+}
+
+.sky[data-tone="noon"],
+.item[data-tone="noon"] {
+  --sky: radial-gradient(120% 90% at 50% 0%, #e9f3fb, #f8fafb 60%, #fbfaf7);
+}
+
+.sky[data-tone="afternoon"],
+.item[data-tone="afternoon"] {
+  --sky: radial-gradient(120% 90% at 85% 20%, #ffead2, #fcf5ec 60%, #faf6f1);
+}
+
+.sky[data-tone="evening"],
+.item[data-tone="evening"] {
+  --sky: radial-gradient(120% 90% at 15% 30%, #ffd9cc, #f9e4e6 55%, #efe3f0);
+}
+
+.sky[data-tone="night"],
+.item[data-tone="night"] {
+  --sky: radial-gradient(120% 90% at 70% 10%, #d9d3f6, #e3def6 55%, #ebe8f7);
+}
+
+.sky {
+  background: var(--sky);
+}
+
+.scene {
+  position: absolute;
+  inset: 12% 8% 0;
+  width: 84%;
+  height: 88%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition:
+    opacity 600ms var(--ease-standard),
+    transform 800ms var(--ease-out);
+}
+
+.scene[data-on] {
+  opacity: 1;
+  transform: none;
+}
+
+.clock {
+  position: absolute;
+  top: 26px;
+  left: 30px;
+  font-family: var(--mono);
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  animation: clock-in 500ms var(--ease-out) both;
+}
+
+@keyframes clock-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.track {
+  position: absolute;
+  right: 30px;
+  bottom: 26px;
+  left: 30px;
+  height: 4px;
+  border-radius: 2px;
+  background: #1c1b1f14;
+}
+
+.trackFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 2px;
+  background: var(--pink-2);
+  transition: width 900ms var(--ease-out);
+}
+
+.sun {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: #ffc46b;
+  box-shadow: 0 0 0 4px #ffc46b40;
+  transition:
+    left 900ms var(--ease-out),
+    background-color 600ms,
+    box-shadow 600ms;
+}
+
+.sun[data-night] {
+  background: var(--dream);
+  box-shadow: 0 0 0 4px #6d5bd040;
+}
+
+.list {
+  margin: 0;
+  padding: 20vh 0 22vh;
+  list-style: none;
+}
+
+.item {
+  min-height: 42vh;
+  padding: 8px 0;
+  opacity: 0.32;
+  transition: opacity 400ms var(--ease-standard);
+}
+
+.item[data-on] {
+  opacity: 1;
+}
+
+.inline {
+  display: none;
+}
+
+.time {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.item h3 {
+  margin-top: 18px;
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.item p {
+  max-width: 26em;
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 17.5px;
+  line-height: 1.7;
+}
+
+/* Phones: the day becomes a row of cards you swipe through, each in its own light. */
+@media (max-width: 900px) {
+  .layout {
+    display: block;
+    margin-top: 32px;
+  }
+
+  .sticky {
+    display: none;
+  }
+
+  .list {
+    display: flex;
+    gap: 12px;
+    margin-inline: calc(50% - 50vw);
+    padding: 4px calc(50vw - 50%) 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: calc(50vw - 50%);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .item {
+    display: flex;
+    flex: 0 0 min(76%, 300px);
+    flex-direction: column;
+    min-height: 0;
+    padding: 0 0 22px;
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--sky);
+    box-shadow: var(--shadow-card);
+    opacity: 1;
+    scroll-snap-align: start;
+  }
+
+  .inline {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.15;
+    padding: 18px 18px 0;
+    object-fit: contain;
+    object-position: 50% 100%;
+  }
+
+  .time {
+    align-self: flex-start;
+    margin: 14px 20px 0;
+    font-size: 13px;
+  }
+
+  .item h3 {
+    margin: 12px 20px 0;
+    font-size: 21px;
+  }
+
+  .item p {
+    margin: 6px 20px 0;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+}

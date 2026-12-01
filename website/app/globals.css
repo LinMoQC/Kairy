@@ -1,0 +1,335 @@
+/*
+ * Kairy site, light only. The page is warm paper; Kairy's art is drawn straight onto it
+ * (white backgrounds multiply away). Pink comes from Kairy's hoodie and marks what matters.
+ * Product mock-ups keep KairyUI's neutral gray tokens so they look like the app.
+ */
+:root {
+  --paper: #faf8f5;
+  --paper-2: #f4f1ec;
+  --card: #ffffff;
+  --ink: #1c1b1f;
+  --ink-2: #5e5b63;
+  --ink-3: #8b8790;
+  --line: #e9e4dd;
+  --pink: #f9d0d9;
+  --pink-2: #f3b5c3;
+  --pink-ink: #b8506a;
+  --dream: #6d5bd0;
+
+  /* KairyUI, for the mock-ups */
+  --canvas: #fcfcfc;
+  --app-bg: #eeeef0;
+  --surface-soft: #f1f1f3;
+  --surface-raised: #ffffff;
+  --surface-hover: #e7e7ea;
+  --surface-selected: #dedee3;
+  --text-primary: #111112;
+  --text-secondary: #5c5e63;
+  --text-tertiary: #6c6e74;
+  --border: #e4e4e8;
+  --border-strong: #c9c9d0;
+  --primary-bg: #404047;
+  --primary-fg: #ffffff;
+  --user-bubble: #b8dbfe;
+  --user-bubble-fg: #111112;
+  --warn: #896122;
+  --warn-bg: #f6efe2;
+  --ok: #36775b;
+  --ok-bg: #e5f0ea;
+  --note: #3d70b2;
+  --presence-paper: #ffffff;
+  --terminal-bg: #1b1b1e;
+  --terminal-fg: #e6e6ea;
+
+  --shadow-card: 0 0 0 1px #1c1b1f0a, 0 1px 2px #1c1b1f0a, 0 8px 24px -6px #1c1b1f14;
+  --shadow-lift: 0 1px 2px #1c1b1f0d, 0 12px 32px -8px #1c1b1f26;
+  --shadow-window: 0 1px 2px #1c1b1f0f, 0 30px 70px -20px #1c1b1f33, 0 70px 140px -50px #1c1b1f24;
+  --shadow-avatar: 0 1px 2px #1c1b1f14, 0 4px 12px #1c1b1f0f;
+
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-panel: 20px;
+  --radius-window: 24px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure {
+  margin: 0;
+}
+
+::selection {
+  background: var(--pink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--note);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-filled {
+  fill: currentColor;
+  stroke: none;
+}
+
+.wrap {
+  width: min(1160px, 100% - 48px);
+  margin-inline: auto;
+}
+
+/* Kairy's art: white backgrounds disappear into whatever is underneath. */
+.drawn {
+  mix-blend-mode: multiply;
+}
+
+/* A highlighter stroke in Kairy's pink, drawn in once. */
+.mark {
+  position: relative;
+  z-index: 0;
+  white-space: nowrap;
+}
+
+.mark::before {
+  content: "";
+  position: absolute;
+  inset: auto -0.06em 0.04em -0.08em;
+  z-index: -1;
+  height: 0.46em;
+  border-radius: 0.18em 0.4em 0.24em 0.5em;
+  background: var(--pink);
+  transform: rotate(-1.4deg) scaleX(0);
+  transform-origin: 0 50%;
+  animation: mark-in 760ms 280ms var(--ease-out) forwards;
+}
+
+@keyframes mark-in {
+  to {
+    transform: rotate(-1.4deg) scaleX(1);
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 15.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 160ms var(--ease-standard),
+    transform 160ms var(--ease-standard),
+    box-shadow 160ms var(--ease-standard);
+}
+
+.btn .icon {
+  font-size: 18px;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 1px 2px #1c1b1f33, 0 8px 20px -8px #1c1b1f66;
+}
+
+.btn-primary:hover {
+  background: #36343a;
+}
+
+.btn-ghost {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+}
+
+.btn-ghost:hover {
+  background: #fdfcfb;
+  box-shadow: var(--shadow-lift);
+}
+
+.btn-sm {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+.section {
+  position: relative;
+  padding: 128px 0;
+}
+
+.section-alt {
+  background: var(--paper-2);
+}
+
+/*
+ * Section heads read like a page in a notebook, not a slide: left-aligned, the title
+ * on the left and the lead beside it on wide screens.
+ */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 20px 64px;
+}
+
+.title {
+  font-size: clamp(32px, 4.2vw, 52px);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 34em;
+  color: var(--ink-2);
+  font-size: clamp(16.5px, 1.5vw, 18.5px);
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+/* Chinese headings break at punctuation, never in the middle of a phrase. */
+:lang(zh) :is(h1, h2, h3) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.lead a {
+  color: var(--pink-ink);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--pink-2);
+  text-underline-offset: 3px;
+}
+
+/* A sticker: white card, slight tilt, soft lift. */
+.sticker {
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow-lift);
+}
+
+.reveal {
+  animation: reveal 800ms var(--ease-out) both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 45%;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    animation: none;
+  }
+
+  .mark::before {
+    animation: none;
+    transform: rotate(-1.4deg);
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 72px 0;
+  }
+
+  .title {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+
+  .wrap {
+    width: calc(100% - 40px);
+  }
+}

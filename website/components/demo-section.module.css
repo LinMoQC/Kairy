@@ -1,0 +1,65 @@
+.section {
+  background: var(--paper-2);
+}
+
+.stage {
+  position: relative;
+  margin-top: 96px;
+}
+
+.note {
+  position: absolute;
+  top: -58px;
+  z-index: 2;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: var(--pink);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  box-shadow: 0 6px 14px -8px #b8506a66;
+  white-space: nowrap;
+}
+
+.noteAsk {
+  left: 18%;
+  transform: rotate(-3deg);
+}
+
+.noteComputer {
+  right: 16%;
+  transform: rotate(2.5deg);
+}
+
+.arrow {
+  position: absolute;
+  top: 100%;
+  width: 64px;
+  fill: none;
+  stroke: var(--pink-ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.noteAsk .arrow {
+  left: 60%;
+}
+
+.noteComputer .arrow {
+  right: 55%;
+}
+
+.arrow[data-flip] {
+  transform: scaleX(-1);
+}
+
+@media (max-width: 960px) {
+  .note {
+    display: none;
+  }
+
+  .stage {
+    margin-top: 32px;
+  }
+}

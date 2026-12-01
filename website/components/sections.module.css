@@ -1,0 +1,388 @@
+/* Design docs: pages of a document, file name on top and a folded corner. */
+.docs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 64px;
+}
+
+.doc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+  padding: 26px 28px 26px;
+  border-radius: 6px 22px 6px 6px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 260ms var(--ease-out),
+    box-shadow 260ms var(--ease-out);
+}
+
+.doc::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 0 0 0 6px;
+  background: linear-gradient(225deg, var(--paper-2) 50%, #ece7df 50%);
+  box-shadow: -1px 1px 2px #1c1b1f14;
+}
+
+.doc:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+.path {
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--line);
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+
+.doc h3 {
+  margin-top: 22px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.doc p,
+.dlCard p {
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 24px;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.more :global(.icon) {
+  transition: transform 220ms var(--ease-out);
+}
+
+.doc:hover .more :global(.icon) {
+  transform: translateX(3px);
+}
+
+.note {
+  margin-top: 20px;
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+
+/* Download */
+.download {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: end;
+  gap: 48px;
+  margin-top: 64px;
+}
+
+.kairy {
+  position: relative;
+  align-self: center;
+}
+
+.kairy img {
+  width: 100%;
+  height: auto;
+}
+
+.says {
+  position: absolute;
+  top: -12px;
+  right: -36px;
+  z-index: 1;
+  padding: 10px 16px;
+  border-radius: 18px 18px 18px 6px;
+  font-size: 15px;
+  font-weight: 550;
+  transform: rotate(3deg);
+  white-space: nowrap;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px;
+}
+
+.dlCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 30px 32px 32px;
+  border-radius: 22px;
+  background: var(--paper-2);
+}
+
+.dlCard h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.dlCard h3 :global(.icon) {
+  font-size: 20px;
+}
+
+.dlCard :global(.btn) {
+  margin-top: auto;
+}
+
+.dlCard p {
+  margin-bottom: 28px;
+}
+
+.dlMain {
+  background: var(--card);
+  box-shadow: var(--shadow-lift);
+}
+
+.uiNote {
+  grid-column: 1 / -1;
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+
+.steps {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+}
+
+
+.steps li {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.steps li::before {
+  content: counter(step);
+  display: block;
+  margin-bottom: 8px;
+  color: var(--pink-ink);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.steps b {
+  display: block;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.steps span {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+
+/* Footer */
+.footer {
+  overflow: hidden;
+  padding-top: 40px;
+  background: var(--paper-2);
+}
+
+.footerTop {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+/* The wordmark sinks into the line below it, descender cut off. */
+.word {
+  height: 0.74em;
+  color: var(--card);
+  font-size: clamp(96px, 20vw, 260px);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+  text-shadow: 0 1px 0 #1c1b1f0d;
+  user-select: none;
+}
+
+.sleep {
+  width: clamp(140px, 18vw, 220px);
+  margin-bottom: 8px;
+}
+
+/* The author's sign-off, set in the corner of the footer like a signature on a drawing. */
+.sign {
+  display: flex;
+  flex-direction: column;
+  align-self: flex-end;
+  gap: 2px;
+  margin: 0 3% 22px auto;
+  color: var(--ink);
+  transition: color 200ms var(--ease-standard);
+}
+
+.sign span {
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.sign:hover {
+  color: var(--pink-ink);
+}
+
+.signature {
+  width: clamp(150px, 15vw, 190px);
+}
+
+.footerBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 0 40px;
+  border-top: 1px solid var(--line);
+}
+
+.footerBrand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.footerBrand img {
+  border-radius: 9px;
+}
+
+.footerLinks {
+  display: flex;
+  gap: 24px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+
+.footerLinks a:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 960px) {
+  .docs {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+
+  .download {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  /* On narrow screens the download comes first; Kairy waves from below it. */
+  .kairy {
+    order: 1;
+    width: 170px;
+    margin: 0 auto;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .docs {
+    gap: 12px;
+    margin-top: 36px;
+  }
+
+  .doc {
+    min-height: 0;
+    padding: 20px 22px;
+  }
+
+  .path {
+    padding-bottom: 12px;
+  }
+
+  .doc h3 {
+    margin-top: 16px;
+    font-size: 19px;
+  }
+
+  .more {
+    padding-top: 14px;
+  }
+
+  .download {
+    margin-top: 36px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .dlCard {
+    padding: 24px;
+  }
+
+  .dlCard p {
+    margin-bottom: 20px;
+  }
+
+  .says {
+    right: -64px;
+  }
+}
+
+@media (max-width: 720px) {
+  .footerTop {
+    flex-wrap: wrap;
+  }
+
+  .sign {
+    order: -1;
+    width: 100%;
+    margin: 0 0 20px;
+  }
+
+  .signature {
+    width: 150px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footerBottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

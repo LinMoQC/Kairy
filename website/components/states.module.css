@@ -1,0 +1,90 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 36px 20px;
+  margin-top: 64px;
+}
+
+.state {
+  margin: 0;
+  text-align: center;
+  rotate: -3deg;
+  transition: rotate 300ms var(--ease-pop), translate 300ms var(--ease-pop);
+}
+
+.state:nth-child(3n + 2) {
+  rotate: 2.5deg;
+}
+
+.state:nth-child(4n + 3) {
+  rotate: -1deg;
+}
+
+.state:nth-child(5n + 1) {
+  rotate: 3deg;
+}
+
+.state:hover {
+  rotate: 0deg;
+  translate: 0 -6px;
+}
+
+/* A round sticker: white border, a soft lift. */
+.pic {
+  position: relative;
+  width: min(140px, 100%);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 6px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow-lift);
+}
+
+.pic video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.1);
+  transform-origin: 50% 0;
+}
+
+.state figcaption {
+  margin-top: 14px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.state figcaption[data-tone="warn"] {
+  color: var(--warn);
+}
+
+.state figcaption[data-tone="ok"] {
+  color: var(--ok);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px 8px;
+    margin-top: 36px;
+  }
+
+  .pic {
+    border-width: 4px;
+  }
+
+  .state figcaption {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+}
