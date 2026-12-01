@@ -89,11 +89,10 @@ Kairy 不是一个问一句、答一句的聊天窗口，而是一位持续为�
 
 到 [**Releases**](https://github.com/LinMoQC/Kairy/releases) 下载最新版本。
 
-| 文件 | 平台 | 用途 |
-|---|---|---|
-| `Kairy-<版本>-arm64.dmg` | macOS · Apple Silicon | 桌面客户端 |
-| `kairy-core-<版本>-linux-aarch64.tar.gz` | Linux · arm64 | 在服务器上运行 Kairy 时使用的后台服务 |
-| `kairy-core-<版本>-linux-x86_64.tar.gz` | Linux · x86_64 | 同上 |
+| 文件 | 说明 |
+|---|---|
+| `Kairy-<版本>-arm64.dmg` | macOS 桌面客户端，Apple Silicon |
+| `kairy-core-<版本>-linux-<架构>.tar.gz` | 服务器上的后台服务，arm64 或 x86_64 |
 
 1. 打开 DMG，把 Kairy 拖到旁边的 Applications 文件夹。
 2. 安装包还没有经过 Apple 公证，第一次打开会被系统拦下：先双击一次，再到「系统设置」→「隐私与安全性」，拉到底部点「仍要打开」。
@@ -117,23 +116,36 @@ sha256sum -c kairy-core-<版本>-linux-aarch64.tar.gz.sha256      # Linux
 
 ## 主要能力
 
-| | |
-|---|---|
-| **对话** | 持续的主对话，可随时开关旁聊和专题；数据、日程、对比和音乐用交互卡片展示；能读 PDF、Word、Excel、PowerPoint、网页和图片；每个任务的每一步都看得见 |
-| **Kairy 的电脑** | 独立的浏览器、文件和命令行，可以实时观看和接管；可以在本地运行，也可以放在你的服务器上，Mac 关机后照常工作 |
-| **记忆** | 可读可改的记忆文档，带来源和历史；纠正与遗忘是明确的操作；夜间整理会核对记忆，撤回互相矛盾的说法 |
-| **主动性** | 长期目标、定时任务、跟进提醒和检查脚本；等外部有了变化再推进 |
-| **资源库与技能** | 统一管理文档、图片、视频、技能和回收站；PDF、Office 文件可以预览，改动有版本历史；可从 GitHub 或压缩包导入技能 |
-| **连接与模型** | GitHub、Spotify、Apple Music、远程 MCP，凭据加密保存；可用 ChatGPT 账号登录，或接入任意 OpenAI 兼容接口 |
+<table>
+<tr>
+<td width="132"><b>对话</b></td>
+<td>持续的主对话，可随时开关旁聊和专题；数据、日程、对比和音乐用交互卡片展示；能读 PDF、Word、Excel、PowerPoint、网页和图片；每个任务的每一步都看得见</td>
+</tr>
+<tr>
+<td width="132"><b>Kairy 的电脑</b></td>
+<td>独立的浏览器、文件和命令行，可以实时观看和接管；可以在本地运行，也可以放在你的服务器上，Mac 关机后照常工作</td>
+</tr>
+<tr>
+<td width="132"><b>记忆</b></td>
+<td>可读可改的记忆文档，带来源和历史；纠正与遗忘是明确的操作；夜间整理会核对记忆，撤回互相矛盾的说法</td>
+</tr>
+<tr>
+<td width="132"><b>主动性</b></td>
+<td>长期目标、定时任务、跟进提醒和检查脚本；等外部有了变化再推进</td>
+</tr>
+<tr>
+<td width="132"><b>资源库与技能</b></td>
+<td>统一管理文档、图片、视频、技能和回收站；PDF、Office 文件可以预览，改动有版本历史；可从 GitHub 或压缩包导入技能</td>
+</tr>
+<tr>
+<td width="132"><b>连接与模型</b></td>
+<td>GitHub、Spotify、Apple Music、远程 MCP，凭据加密保存；可用 ChatGPT 账号登录，或接入任意 OpenAI 兼容接口</td>
+</tr>
+</table>
 
 ## 设计
 
-<table>
-<tr>
-<td width="200" align="center" valign="middle">
-<img src="assets/kairy-avatar.png" width="168" alt="Kairy 的半身头像" />
-</td>
-<td valign="middle">
+<img src="assets/kairy-avatar.png" width="150" align="right" alt="Kairy 的半身头像" />
 
 Kairy 的界面围绕一件事设计：你在和一位伙伴说话，而不是在操作一个控制台。
 
@@ -142,23 +154,19 @@ Kairy 的界面围绕一件事设计：你在和一位伙伴说话，而不是�
 - **真实的状态**：每一种工作都有对应的动画，状态只表达实际发生的事
 - **克制的颜色**：中性灰与石墨色，浅粉只留给 Kairy 自己
 
-[设计思路](docs/design-principles.md) · [界面设计](docs/ui-design.md) · [文案规范](docs/copy.md)
-
-</td>
-</tr>
-</table>
+继续阅读：[设计思路](docs/design-principles.md) · [界面设计](docs/ui-design.md) · [文案规范](docs/copy.md)
 
 ## 路线图
 
 - [x] **0.1.0**：第一个版本，macOS 客户端与服务器上的后台服务
 - [ ] 应用内检查和安装更新
-- [ ] 本地运行：Kairy 的电脑镜像随版本分发，不再需要自备服务器
+- [ ] 在本地运行 Kairy 的电脑，不需要另备服务器
 
 ## 这个仓库
 
 Kairy 的客户端和后台服务目前不公开源码。这里公开的是：
 
-| | |
+| 内容 | 说明 |
 |---|---|
 | [Releases](https://github.com/LinMoQC/Kairy/releases) | 每个版本的安装包、校验文件和更新内容 |
 | [设计思路](docs/design-principles.md) | Kairy 为什么这样设计：伙伴、电脑、记忆、主动性和授权 |
