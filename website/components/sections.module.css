@@ -262,6 +262,17 @@
   width: clamp(150px, 15vw, 190px);
 }
 
+/* A postscript under the flourish: quieter than the line above the signature. */
+.sign .dedication {
+  align-self: flex-end;
+  margin: 6px 4px 0 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  opacity: 0.75;
+}
+
 .footerBottom {
   display: flex;
   align-items: center;
@@ -377,6 +388,14 @@
 
   .signature {
     width: 150px;
+  }
+
+  /* The block spans the footer here; keep the line under the end of the flourish. */
+  .sign .dedication {
+    align-self: flex-start;
+    width: 150px;
+    margin-right: 0;
+    text-align: right;
   }
 }
 

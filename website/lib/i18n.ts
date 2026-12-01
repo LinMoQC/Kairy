@@ -57,19 +57,19 @@ const zh = {
     art: "Kairy 戴着耳机，在自己的笔记本电脑上工作",
     says: [
       {
-        text: "早上好，竞品周报整理好了，放在资源库里",
+        text: "早上好，竞品周报帮你整理好了，放在资源库里",
         status: "done",
       },
       {
-        text: "这条命令要在我的电脑上运行，可以吗？",
+        text: "这条命令需要在我的电脑上运行，你看可以吗？",
         status: "needs",
       },
       {
-        text: "你关注的合同改了第 4 条，我正在比对两个版本",
+        text: "你关注的那份合同改了第 4 条，我在帮你比对两个版本",
         status: "reading",
       },
       {
-        text: "这件事等对方回复了，我再接着做",
+        text: "等对方回复了我再接着做，你先忙别的",
         status: "thinking",
       },
     ] as Say[],
@@ -83,7 +83,7 @@ const zh = {
     noteAsk: "先问你，再动手",
     ask: "帮我看看这周三家竞品的更新，整理成一页对比",
     reply:
-      "整理好了。三家这周一共 23 项更新，变化最大的是 A：上线了团队空间，免费版的存储上限降到 5 GB。B 和 C 以修复为主，对比表和原文链接都在文档里",
+      "帮你整理好了。三家这周一共 23 项更新，变化最大的是 A：上线了团队空间，免费版的存储上限降到 5 GB。B 和 C 以修复为主，对比表和原文链接都在文档里",
     file: "竞品周报-第49周.md",
     fileMeta: "3 节 · 1 张对比表",
     approvalTag: "等待确认",
@@ -169,7 +169,7 @@ const zh = {
     forget: "遗忘",
     history: "查看历史",
     proactive:
-      "你在关注的那份合同，对方改了第 4 条：付款期限从 30 天改成了 45 天。两个版本的差异整理在下面，要不要我起草一封回复？",
+      "你在关注的那份合同，对方改了第 4 条：付款期限从 30 天改成了 45 天。我把两个版本的差异整理在下面了，要不要我帮你起草一封回复？",
     diffFile: "合同修订对比.md",
     diffMeta: "1 处实质改动",
     following: "正在关注",
@@ -219,7 +219,7 @@ const zh = {
     serverBody: "在服务器上运行 Kairy 时使用，支持 Linux arm64 和 x86_64，附 SHA-256 校验文件",
     serverButton: "查看全部文件",
     uiNote: "",
-    says: "装好了就来找我",
+    says: "装好了就来找我吧，我在这儿等你",
     steps: [
       { title: "安装", body: "打开 DMG，把 Kairy 拖到旁边的 Applications 文件夹" },
       { title: "第一次打开", body: "安装包还没有经过 Apple 公证：先双击一次，再到「系统设置」→「隐私与安全性」，在底部点「仍要打开」" },
@@ -276,19 +276,19 @@ const en: Dict = {
     art: "Kairy, wearing headphones, working on a laptop of its own",
     says: [
       {
-        text: "Morning! The competitor digest is ready in your library",
+        text: "Good morning! Your competitor digest is ready. It's in your library",
         status: "done",
       },
       {
-        text: "I'd like to run a command on my computer. Is that okay?",
+        text: "I'd like to run a command on my computer. Is that okay with you?",
         status: "needs",
       },
       {
-        text: "The contract you follow changed clause 4. Comparing both versions now",
+        text: "The contract you're following changed clause 4. I'm comparing the two versions for you",
         status: "reading",
       },
       {
-        text: "I'll pick this up again once they reply",
+        text: "I'll pick this up once they reply. Go ahead with your day",
         status: "thinking",
       },
     ],
@@ -302,7 +302,7 @@ const en: Dict = {
     noteAsk: "Asks before it acts",
     ask: "Look at this week's updates from our three competitors and put them on one page",
     reply:
-      "Done. 23 updates across the three this week. The biggest change is A: team spaces launched, and the free tier's storage dropped to 5 GB. B and C were mostly fixes. The comparison table and source links are in the doc",
+      "All done. 23 updates across the three this week. The biggest change is A: team spaces launched, and the free tier's storage dropped to 5 GB. B and C were mostly fixes. The comparison table and source links are in the doc",
     file: "competitor-digest-w49.md",
     fileMeta: "3 sections · 1 table",
     approvalTag: "Waiting for you",
@@ -388,7 +388,7 @@ const en: Dict = {
     forget: "Forget",
     history: "History",
     proactive:
-      "The contract you follow changed clause 4: payment terms went from 30 to 45 days. I've laid out the differences below. Want me to draft a reply?",
+      "The contract you follow changed clause 4: payment terms went from 30 to 45 days. I've laid out the differences below. Would you like me to draft a reply?",
     diffFile: "contract-changes.md",
     diffMeta: "1 substantive change",
     following: "Following",
@@ -438,7 +438,7 @@ const en: Dict = {
     serverBody: "For running Kairy on your own server. Linux arm64 and x86_64, with SHA-256 checksums",
     serverButton: "All files",
     uiNote: "Kairy's interface is currently in Simplified Chinese",
-    says: "Come find me once it's installed",
+    says: "Come say hi once it's installed. I'll be right here",
     steps: [
       { title: "Install", body: "Open the DMG and drag Kairy into the Applications folder next to it" },
       { title: "First launch", body: "The app isn't notarized by Apple yet: double-click it once, then go to System Settings → Privacy & Security and click Open Anyway at the bottom" },

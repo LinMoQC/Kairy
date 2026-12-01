@@ -210,23 +210,32 @@
 }
 
 /*
- * Phones and tablets: Kairy comes first and the whole hero fits on one screen. The art turns
- * landscape, Kairy sits on the right and the bubble and capsule float on the left.
+ * Phones and tablets: Kairy comes first and the hero fills the screen below the nav, centred
+ * both ways. The art turns landscape, Kairy sits on the right and the bubble and capsule float on
+ * the left.
  */
 @media (max-width: 960px) {
   .hero {
-    min-height: 0;
-    padding: 4px 0 64px;
+    min-height: calc(100svh - 64px);
+    padding: 8px 0 32px;
   }
 
   .grid {
     grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
     gap: 18px;
+  }
+
+  .copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 
   .art {
     order: -1;
-    justify-self: stretch;
+    justify-self: center;
     width: 100%;
     min-width: 0;
     max-width: 640px;
@@ -278,6 +287,8 @@
 
   .cta {
     flex-wrap: nowrap;
+    justify-content: center;
+    width: 100%;
     max-width: 520px;
     margin-top: 24px;
   }
@@ -289,6 +300,13 @@
   .meta {
     margin-top: 14px;
     font-size: 13px;
+  }
+}
+
+/* The nav is shorter on phones. */
+@media (max-width: 720px) {
+  .hero {
+    min-height: calc(100svh - 58px);
   }
 }
 

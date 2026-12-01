@@ -104,6 +104,10 @@ export function Footer({ t }: { t: Dict }) {
           <a className={styles.sign} href={AUTHOR}>
             <span>{t.footer.madeBy}</span>
             <Signature className={styles.signature} />
+            {/* The same quiet line in every language. */}
+            <small className={styles.dedication} lang="en">
+              just for you
+            </small>
           </a>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className={`${styles.sleep} drawn`} src={asset("scenes/goodnight.webp")} alt="" loading="lazy" />
