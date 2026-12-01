@@ -1,7 +1,7 @@
 import type { Dict } from "@/lib/i18n";
 import { asset, AUTHOR, REPO, RELEASES } from "@/lib/site";
 import { Icon } from "./icon";
-import { DmgLink, VersionText } from "./release";
+import { DmgLink, SizeText, VersionText } from "./release";
 import { Signature } from "./signature";
 import styles from "./sections.module.css";
 
@@ -34,15 +34,16 @@ export function DesignDocs({ t }: { t: Dict }) {
   );
 }
 
-export function Download({ t }: { t: Dict }) {
+/** The download section of the home page, or (`page`) the body of the download page. */
+export function Download({ t, page = false }: { t: Dict; page?: boolean }) {
   const d = t.download;
+  const Title = page ? "h1" : "h2";
   return (
-    <section className="section" id="download">
+    <section className={`section ${page ? styles.page : ""}`} id="download">
       <div className="wrap">
         <div className="head">
-          <h2 className="title">{d.title}</h2>
+          <Title className="title">{d.title}</Title>
           <p className="lead">
-            <VersionText suffix=" · " />
             {d.notes} <a href={RELEASES}>{d.notesLink}</a>
             {d.notesTail}
           </p>
@@ -66,6 +67,10 @@ export function Download({ t }: { t: Dict }) {
                 <Icon name="download" />
                 {d.macButton}
               </DmgLink>
+              <span className={styles.dlMeta}>
+                <VersionText />
+                <SizeText prefix=" · " />
+              </span>
             </div>
             <div className={styles.dlCard}>
               <h3>

@@ -17,7 +17,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
     <ReleaseProvider>
       <Nav t={t} lang={lang} />
       <main id="top">
-        <Hero t={t} />
+        <Hero t={t} lang={lang} />
         <DemoSection t={t} />
         <Day t={t} />
         <Showcase t={t} />

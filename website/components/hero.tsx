@@ -1,12 +1,13 @@
 import { Fragment } from "react";
-import type { Dict } from "@/lib/i18n";
+import type { Dict, Lang } from "@/lib/i18n";
+import { downloadPath } from "@/lib/i18n";
 import { REPO, RELEASES } from "@/lib/site";
 import { HeroArt } from "./hero-art";
 import { Icon } from "./icon";
-import { DmgLink, VersionText } from "./release";
+import { VersionText } from "./release";
 import styles from "./hero.module.css";
 
-export function Hero({ t }: { t: Dict }) {
+export function Hero({ t, lang }: { t: Dict; lang: Lang }) {
   return (
     <section className={styles.hero}>
       <div className={`wrap ${styles.grid}`}>
@@ -26,10 +27,10 @@ export function Hero({ t }: { t: Dict }) {
           </h1>
           <p className={styles.lead}>{t.hero.lead}</p>
           <div className={styles.cta}>
-            <DmgLink className="btn btn-primary">
+            <a className="btn btn-primary" href={downloadPath(lang)}>
               <Icon name="apple" />
               {t.hero.download}
-            </DmgLink>
+            </a>
             <a className={`btn btn-ghost ${styles.github}`} href={REPO}>
               <Icon name="github" />
               <span className={styles.githubText}>{t.hero.github}</span>

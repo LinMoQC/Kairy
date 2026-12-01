@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import styles from "./nav.module.css";
 
-type Link = { id: string; text: string };
+/** A section of the home page; `href` leads there from another page. */
+type Link = { id: string; text: string; href?: string };
 
 /** The section you're reading gets a highlighter stroke under its link. */
 export function NavLinks({ label, links }: { label: string; links: Link[] }) {
@@ -28,7 +29,7 @@ export function NavLinks({ label, links }: { label: string; links: Link[] }) {
   return (
     <nav className={styles.links} aria-label={label}>
       {links.map((l) => (
-        <a key={l.id} href={`#${l.id}`} aria-current={active === l.id ? "location" : undefined}>
+        <a key={l.id} href={l.href ?? `#${l.id}`} aria-current={active === l.id ? "location" : undefined}>
           {l.text}
         </a>
       ))}

@@ -5,6 +5,9 @@ export const isLang = (value: string): value is Lang => (LANGS as readonly strin
 /** The path of a language's home page: Chinese lives at the root. */
 export const homePath = (lang: Lang): string => (lang === "zh" ? "/" : "/en");
 
+/** The download page of a language. */
+export const downloadPath = (lang: Lang): string => (lang === "zh" ? "/download" : "/en/download");
+
 export type Tone = "warn" | "ok";
 export type StatusIcon = "think" | "book" | "globe" | "terminal" | "ask" | "pen" | "check";
 export type Status = { label: string; icon: StatusIcon; tone?: Tone };
@@ -208,6 +211,7 @@ const zh = {
   },
   download: {
     title: "下载 Kairy",
+    description: "下载适用于 Apple Silicon Mac 的 Kairy 桌面客户端，以及在服务器上运行 Kairy 的后台服务",
     notes: "每个版本的更新内容和已知限制写在",
     notesLink: "更新说明",
     notesTail: "里",
@@ -224,6 +228,14 @@ const zh = {
       { title: "第一次打开", body: "安装包还没有经过 Apple 公证：先双击一次，再到「系统设置」→「隐私与安全性」，在底部点「仍要打开」" },
       { title: "初始化", body: "选择 Kairy 在哪里运行、用什么模型、怎么称呼你，以及哪些操作要先问你" },
     ],
+  },
+  changelog: {
+    title: "更新日志",
+    full: "完整说明",
+    prerelease: "预览版",
+    latest: "最新",
+    empty: "暂时读不到更新日志，可以在 GitHub 上查看",
+    emptyLink: "所有版本",
   },
   footer: {
     madeBy: "设计与制作",
@@ -427,6 +439,7 @@ const en: Dict = {
   },
   download: {
     title: "Download Kairy",
+    description: "Download the Kairy desktop app for Macs with Apple Silicon, and the service for running Kairy on your own server",
     notes: "What's new and known limitations are in the",
     notesLink: "release notes",
     notesTail: "",
@@ -443,6 +456,14 @@ const en: Dict = {
       { title: "First launch", body: "The app isn't notarized by Apple yet: double-click it once, then go to System Settings → Privacy & Security and click Open Anyway at the bottom" },
       { title: "Set up", body: "Choose where Kairy runs, which model it uses, what to call you, and which actions need your OK" },
     ],
+  },
+  changelog: {
+    title: "Changelog",
+    full: "Full notes",
+    prerelease: "Preview",
+    latest: "Latest",
+    empty: "The changelog can't be loaded right now. You can read it on GitHub",
+    emptyLink: "All releases",
   },
   footer: {
     madeBy: "Designed and built by",

@@ -1,0 +1,192 @@
+/*
+ * A vertical timeline: the date on the left, a dot on the rail, what changed on the right.
+ * The newest version's dot is filled pink; the rail stops at the oldest one.
+ */
+.timeline {
+  --rail: 36px;
+  --date: 168px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--date) var(--rail) minmax(0, 1fr);
+  column-gap: 20px;
+  padding-bottom: 48px;
+}
+
+.entry:last-child {
+  padding-bottom: 0;
+}
+
+/* The rail runs from this dot down to the next one. */
+.entry::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: -14px;
+  left: calc(var(--date) + 20px + var(--rail) / 2 - 1px);
+  width: 2px;
+  border-radius: 1px;
+  background: var(--line);
+}
+
+.entry:last-child::before {
+  display: none;
+}
+
+.date {
+  padding-top: 3px;
+  color: var(--ink-3);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dot {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: 14px;
+  height: 14px;
+  margin-top: 7px;
+  border: 2px solid var(--pink-2);
+  border-radius: 50%;
+  background: var(--paper-2);
+}
+
+.entry[data-latest] .dot {
+  border-color: var(--pink-ink);
+  background: var(--pink-ink);
+  box-shadow: 0 0 0 5px var(--pink);
+}
+
+.body {
+  max-width: 44em;
+}
+
+.version {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+.latest,
+.tag {
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.latest {
+  background: var(--pink);
+  color: var(--pink-ink);
+}
+
+.tag {
+  background: var(--card);
+  color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* Phones show the date under the version instead of beside the rail. */
+.dateInline {
+  display: none;
+}
+
+.summary {
+  margin-top: 8px;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.notes {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notes li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.notes li::before {
+  content: "";
+  position: absolute;
+  top: 0.78em;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+
+.full {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--pink-ink);
+  font-size: 14px;
+  text-decoration: underline;
+  text-decoration-color: var(--pink-2);
+  text-underline-offset: 3px;
+}
+
+.empty {
+  margin-top: 40px;
+  color: var(--ink-2);
+}
+
+.empty a {
+  color: var(--pink-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .timeline {
+    --rail: 20px;
+    margin-top: 36px;
+  }
+
+  .entry {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    column-gap: 14px;
+    padding-bottom: 36px;
+  }
+
+  .entry::before {
+    left: calc(var(--rail) / 2 - 1px);
+  }
+
+  .date {
+    display: none;
+  }
+
+  .dateInline {
+    display: block;
+    color: var(--ink-3);
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+  }
+}

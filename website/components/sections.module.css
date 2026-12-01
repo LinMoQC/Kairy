@@ -156,6 +156,20 @@
   box-shadow: var(--shadow-lift);
 }
 
+/* The release the button downloads; empty until GitHub answers. */
+.dlMeta {
+  min-height: 1.5em;
+  margin-top: 12px;
+  color: var(--ink-3);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* As its own page, the section starts right under the nav. */
+.page {
+  padding-top: 72px;
+}
+
 .uiNote {
   grid-column: 1 / -1;
   color: var(--ink-3);

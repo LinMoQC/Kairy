@@ -1,14 +1,25 @@
 "use client";
 
 import type { Lang } from "@/lib/i18n";
-import { homePath } from "@/lib/i18n";
 
 /** Remembers the choice, so `/` keeps serving it on the next visit. */
-export function LangSwitch({ to, label, children, className }: { to: Lang; label: string; children: string; className?: string }) {
+export function LangSwitch({
+  to,
+  href,
+  label,
+  children,
+  className,
+}: {
+  to: Lang;
+  href: string;
+  label: string;
+  children: string;
+  className?: string;
+}) {
   return (
     <a
       className={className}
-      href={homePath(to)}
+      href={href}
       hrefLang={to === "zh" ? "zh-CN" : "en"}
       aria-label={label}
       onClick={() => {
