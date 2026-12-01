@@ -44,11 +44,10 @@ const zh = {
   hero: {
     notes: "更新说明",
     title: [
-      { text: "一个有" },
-      { text: "自己电脑", mark: true },
-      { text: "的" },
+      { text: "你的工作伙伴，" },
       { br: true },
-      { text: "个人工作伙伴" },
+      { text: "有一台" },
+      { text: "自己的电脑", mark: true },
     ] as TitlePart[],
     lead: "Kairy 记得你，替你把事情做完，也会主动来找你",
     download: "下载 macOS 版",
@@ -268,7 +267,7 @@ const en: Dict = {
   },
   hero: {
     notes: "Release notes",
-    title: [{ text: "A work partner with" }, { br: true }, { text: "its own computer", mark: true }],
+    title: [{ text: "Your work partner," }, { br: true }, { text: "with " }, { text: "its own computer", mark: true }],
     lead: "Kairy remembers you, gets things done, and comes to you when something needs you",
     download: "Download for macOS",
     github: "View on GitHub",
